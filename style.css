@@ -66,3 +66,4 @@ footer{padding-block:clamp(64px,8vw,110px)}footer h2{font-size:clamp(36px,5.4vw,
  .pg,.pj:nth-child(-n+2){grid-template-columns:minmax(0,1fr)}.pj:nth-child(2){grid-template-columns:minmax(0,1fr)}.pj:nth-child(2) img{order:0}.pj:nth-child(-n+2) .tx{padding:22px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+footer p{font-size:20px;line-height:1.8;color:var(--mut);max-width:none;text-wrap:balance;margin-bottom:14px}

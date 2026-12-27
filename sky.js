@@ -6,10 +6,10 @@ let W,H,D,stars=[],met=[],next=0,last=0,wash;
 const size=()=>{D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;x.setTransform(D,0,0,D,0,0);
  const n=Math.min(720,W*H/1900|0);stars=Array.from({length:n},()=>{const z=Math.random()**3.2;return{x:R(0,W),y:R(0,H),z,r:.4+z*1.15,a:.22+Math.random()*.25+z*.5,p:R(0,6.3),s:R(.4,1.5)}});
  wash=x.createLinearGradient(W*.15,0,W*.85,H);wash.addColorStop(0,'#1c0a42');wash.addColorStop(.45,'#120630');wash.addColorStop(1,'#0a031f')};
-// One quiet meteor at a time, seconds apart. It crosses the whole sky, and while the portrait is in view it passes behind it.
+// Three quiet meteors, one after another in separate parts of the sky, then a pause. While the portrait is in view one of them passes behind it.
 const me=document.querySelector('.me');
-const born=now=>{const z=Math.random(),an=2.56+R(-.1,.1),c=Math.cos(an),s=Math.sin(an),b=me&&me.getBoundingClientRect();
- let px=R(W*.2,W*.8),py=R(H*.15,H*.6);if(b&&b.bottom>H*.3&&b.top<H*.8){px=b.left+b.width*R(.38,.56);py=b.top+b.height*R(.12,.5)}
+const born=(now,i=0)=>{const z=Math.random(),an=2.56+R(-.1,.1),c=Math.cos(an),s=Math.sin(an),b=me&&me.getBoundingClientRect();
+ let px=W*[.5,.3,.86][i]+R(-.07,.07)*W,py=H*[.4,.16,.62][i]+R(-.07,.07)*H;if(!i&&b&&b.bottom>H*.3&&b.top<H*.8){px=b.left+b.width*R(.38,.56);py=b.top+b.height*R(.12,.5)}
  const back=Math.min((W+60-px)/-c,(py+60)/s),on=Math.min((px+160)/-c,(H+100-py)/s),sp=R(430,560);
  met.push({z,an,sp,len:R(130,220),w:.75+z*.5,x:px-c*back,y:py-s*back,t0:now,dur:(back+on)/sp*1000})};
 const meteor=(m,now)=>{const k=(now-m.t0)/m.dur;if(k<0||k>1)return;const d=k*m.dur/1000*m.sp,c=Math.cos(m.an),s=Math.sin(m.an),hx=m.x+c*d,hy=m.y+s*d;
@@ -22,6 +22,6 @@ const draw=now=>{x.fillStyle=wash;x.fillRect(0,0,W,H);const sc=scrollY;
 size();addEventListener('resize',()=>{size();draw(performance.now())});
 if(still){born(0);met[0].t0=-met[0].dur*.45;draw(0);addEventListener('scroll',()=>draw(0),{passive:true})}
 else{next=performance.now()+2500;
- const loop=now=>{requestAnimationFrame(loop);if(now-last>1500&&last)next=now+R(2000,5000);last=now;if(now>next){born(now);next=now+R(7000,13000)}
+ const loop=now=>{requestAnimationFrame(loop);if(now-last>1500&&last)next=now+R(2000,5000);last=now;if(now>next){let t=now;for(const i of[0,1,2].sort(()=>Math.random()-.5)){born(t,i);t+=R(650,1200)}next=t+R(6500,10500)}
   met=met.filter(m=>now-m.t0<m.dur);draw(now)};requestAnimationFrame(loop)}
 }
