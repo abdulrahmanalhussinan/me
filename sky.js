@@ -2,9 +2,9 @@
 {
 const cv=document.createElement('canvas');cv.id='sky';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
 const x=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,R=(a,b)=>a+Math.random()*(b-a);
-let W,H,D,stars=[],met=[],next=0,last=0,wash;
-const size=()=>{D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;x.setTransform(D,0,0,D,0,0);
- const n=Math.min(720,W*H/1900|0);stars=Array.from({length:n},()=>{const z=Math.random()**3.2;return{x:R(0,W),y:R(0,H),z,r:.4+z*1.15,a:.22+Math.random()*.25+z*.5,p:R(0,6.3),s:R(.4,1.5)}});
+let W,H,D,F,stars=[],met=[],next=0,last=0,wash;
+const size=()=>{const w0=W;D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=cv.clientHeight||innerHeight;cv.width=W*D;cv.height=H*D;x.setTransform(D,0,0,D,0,0);
+ if(W!==w0||H>F){F=Math.ceil(H*1.35);const n=Math.min(720,W*F/1900|0);stars=Array.from({length:n},()=>{const z=Math.random()**3.2;return{x:R(0,W),y:R(0,F),z,r:.4+z*1.15,a:.22+Math.random()*.25+z*.5,p:R(0,6.3),s:R(.4,1.5)}})}
  wash=x.createLinearGradient(W*.15,0,W*.85,H);wash.addColorStop(0,'#1c0a42');wash.addColorStop(.45,'#120630');wash.addColorStop(1,'#0a031f')};
 // Three quiet meteors, one after another in separate parts of the sky, then a pause. While the portrait is in view one of them passes behind it.
 const me=document.querySelector('.me');
@@ -17,9 +17,9 @@ const meteor=(m,now)=>{const k=(now-m.t0)/m.dur;if(k<0||k>1)return;const d=k*m.d
  const g=x.createLinearGradient(hx,hy,tx,ty);g.addColorStop(0,`rgba(255,252,255,${al})`);g.addColorStop(.25,`rgba(226,212,255,${al*.45})`);g.addColorStop(1,'rgba(190,165,255,0)');
  x.fillStyle=g;x.beginPath();x.moveTo(hx-s*m.w,hy+c*m.w);x.arc(hx,hy,m.w,m.an+Math.PI/2,m.an-Math.PI/2,true);x.lineTo(tx,ty);x.closePath();x.fill()};
 const draw=now=>{x.fillStyle=wash;x.fillRect(0,0,W,H);const sc=scrollY;
- for(const p of stars){let y=(p.y-sc*(.03+p.z*.1))%H;if(y<0)y+=H;x.globalAlpha=p.a*(still?1:.7+.3*Math.sin(now/1000*p.s+p.p));x.fillStyle=p.z>.5?'#fff':'#cdb6ff';x.beginPath();x.arc(p.x,y,p.r,0,6.3);x.fill()}
+ for(const p of stars){let y=(p.y-sc*(.03+p.z*.1))%F;if(y<0)y+=F;if(y>H)continue;x.globalAlpha=p.a*(still?1:.7+.3*Math.sin(now/1000*p.s+p.p));x.fillStyle=p.z>.5?'#fff':'#cdb6ff';x.beginPath();x.arc(p.x,y,p.r,0,6.3);x.fill()}
  x.globalAlpha=1;for(const m of met)meteor(m,now)};
-size();addEventListener('resize',()=>{size();draw(performance.now())});
+size();addEventListener('resize',()=>{if(innerWidth===W&&Math.abs((cv.clientHeight||innerHeight)-H)<2)return;size();draw(performance.now())});
 if(still){born(0);met[0].t0=-met[0].dur*.45;draw(0);addEventListener('scroll',()=>draw(0),{passive:true})}
 else{next=performance.now()+2500;
  const loop=now=>{requestAnimationFrame(loop);if(now-last>1500&&last)next=now+R(2000,5000);last=now;if(now>next){let t=now;for(const i of[0,1,2].sort(()=>Math.random()-.5)){born(t,i);t+=R(650,1200)}next=t+R(6500,10500)}
