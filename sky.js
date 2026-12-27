@@ -10,7 +10,7 @@ const size=()=>{D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.
 const me=document.querySelector('.me');
 const born=(now,i=0)=>{const z=Math.random(),an=2.56+R(-.1,.1),c=Math.cos(an),s=Math.sin(an),b=me&&me.getBoundingClientRect();
  let px=W*[.5,.3,.86][i]+R(-.07,.07)*W,py=H*[.4,.16,.62][i]+R(-.07,.07)*H;if(!i&&b&&b.bottom>H*.3&&b.top<H*.8){px=b.left+b.width*R(.38,.56);py=b.top+b.height*R(.12,.5)}
- const back=Math.min((W+60-px)/-c,(py+60)/s),on=Math.min((px+160)/-c,(H+100-py)/s),sp=R(430,560);
+ const back=Math.min((W+60-px)/-c,(py+60)/s),on=Math.min((px+160)/-c,(H+100-py)/s),sp=R(680,860);
  met.push({z,an,sp,len:R(130,220),w:.75+z*.5,x:px-c*back,y:py-s*back,t0:now,dur:(back+on)/sp*1000})};
 const meteor=(m,now)=>{const k=(now-m.t0)/m.dur;if(k<0||k>1)return;const d=k*m.dur/1000*m.sp,c=Math.cos(m.an),s=Math.sin(m.an),hx=m.x+c*d,hy=m.y+s*d;
  const f=Math.min(1,k*6)*Math.min(1,(1-k)*3),L=m.len*Math.min(1,k*2.5),tx=hx-c*L,ty=hy-s*L,al=f*(.6+m.z*.25);
