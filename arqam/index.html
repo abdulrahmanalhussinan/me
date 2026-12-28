@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>زوار الموقع</title><link rel="icon" href="../a/icon.svg"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&display=swap">
+<style>*{box-sizing:border-box;margin:0}body{font:400 16px/1.7 Alexandria,sans-serif;background:#120630;color:#f4effd;min-height:100vh;padding:40px 20px}main{max-width:640px;margin:auto}h1{font-size:24px;font-weight:700}.big{font-size:clamp(88px,26vw,150px);font-weight:800;line-height:1.1;margin-top:20px}.big+p{font-size:18px;color:#c9aeff}dl{margin:36px 0;border-top:1px solid #4a2396}dl div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #4a2396}dd{font-weight:700}h2{font-size:18px;margin-bottom:14px}.r{display:grid;grid-template-columns:92px 1fr 40px;gap:12px;align-items:center;min-height:32px;font-size:14px}.r i{display:block;height:12px;border-radius:0 0 0 0;background:#c9aeff}.r b{text-align:left}.n{margin-top:32px;font-size:14px;color:#cbbbe8}button{font:700 16px Alexandria,sans-serif;min-height:48px;padding:0 26px;border:0;border-radius:10px;background:#c9aeff;color:#120630;margin-top:24px;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:3px}</style></head><body><main>
+<h1>زوار الموقع</h1><div class="big" id="people">…</div><p>شخص زار الموقع</p>
+<dl><div><dt>عدد الزيارات</dt><dd id="visits">…</dd></div><div><dt>جوا من لنكدان</dt><dd id="linkedin">…</dd></div><div><dt>من الجوال</dt><dd id="phone">…</dd></div><div><dt>من الكمبيوتر</dt><dd id="desktop">…</dd></div><div><dt>فتحوا العربي</dt><dd id="lang-ar">…</dd></div><div><dt>فتحوا الإنجليزي</dt><dd id="lang-en">…</dd></div></dl>
+<h2>الزيارات في آخر 7 أيام</h2><div id="days"></div><button onclick="location.reload()">حدّث الأرقام</button>
+<p class="n" id="msg" role="status"></p><p class="n">زياراتك من هذا المتصفح ما تنحسب.</p></main>
+<script>
+const N='v1d4bd53c397292d5',$=i=>document.getElementById(i);try{localStorage.setItem('own','1')}catch(e){}
+let bad=0;const get=async k=>{try{const r=await fetch('https://abacus.jasoncameron.dev/get/'+N+'/'+k,{cache:'no-store',referrerPolicy:'no-referrer'});if(r.status===404)return 0;if(!r.ok)throw 0;return (await r.json()).value}catch(e){bad=1;return null}};
+const s=v=>v===null?'؟':v.toLocaleString('en');
+(async()=>{const ks=['people','visits','linkedin','phone','desktop','lang-ar','lang-en'],ds=[...Array(7)].map((_,i)=>new Date(Date.now()+108e5-i*864e5));
+const [a,d]=await Promise.all([Promise.all(ks.map(get)),Promise.all(ds.map(x=>get('day-'+x.toISOString().slice(0,10))))]);
+ks.forEach((k,i)=>$(k).textContent=s(a[i]));const m=Math.max(1,...d);
+$('days').innerHTML=ds.map((x,i)=>'<div class="r"><span>'+(i?x.toLocaleDateString('ar-u-ca-gregory-nu-latn',{weekday:'long',timeZone:'UTC'}):'اليوم')+'</span><i style="width:'+(d[i]||0)/m*100+'%"></i><b>'+s(d[i])+'</b></div>').join('');
+if(bad)$('msg').textContent='بعض الأرقام ما وصلت. انتظر 10 ثواني وحدّث الأرقام.'})();
+</script></body></html>
